@@ -1,0 +1,8 @@
+{
+  "scope": "正向最大匹配中文词典切分器，支持中英混合与未知字符原位保留，校验词长上限并保证总字节无损覆盖。",
+  "domain": "最大词长配置、中英混合与空串输入共 24 组状态。",
+  "mutant": [
+    "    if max_word_bytes < 3 || max_word_bytes > 24 {",
+    "    if max_word_bytes < 3 || max_word_bytes >= 24 {"
+  ]
+}
