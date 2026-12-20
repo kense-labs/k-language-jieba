@@ -1,4 +1,4 @@
-namespace core;
+namespace language_jieba_core;
 
 import std;
 

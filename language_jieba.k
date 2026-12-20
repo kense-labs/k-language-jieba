@@ -1,7 +1,7 @@
 namespace language_jieba;
 
 import std;
-import .internal.core;
+import .internal.language_jieba_core;
 
 struct SegResult {
     ok:            bool = false,
@@ -25,11 +25,11 @@ fn segment(text: const u8[:], max_word_bytes: i64) -> SegResult {
     var hits: i64 = 0;
     while i < text.len {
         var step: i64 = 0;
-        if max_word_bytes >= 6 && core::match_at(text, i, "中国") { step = 6; hits += 1; }
-        else if max_word_bytes >= 6 && core::match_at(text, i, "科学") { step = 6; hits += 1; }
-        else if max_word_bytes >= 6 && core::match_at(text, i, "计算") { step = 6; hits += 1; }
+        if max_word_bytes >= 6 && language_jieba_core::match_at(text, i, "中国") { step = 6; hits += 1; }
+        else if max_word_bytes >= 6 && language_jieba_core::match_at(text, i, "科学") { step = 6; hits += 1; }
+        else if max_word_bytes >= 6 && language_jieba_core::match_at(text, i, "计算") { step = 6; hits += 1; }
         else {
-            step = core::utf8_step(text[i]);
+            step = language_jieba_core::utf8_step(text[i]);
             if i + step > text.len { step = 1; }
         }
         i += step;
